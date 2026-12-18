@@ -8,6 +8,7 @@ use InvalidArgumentException;
 use PhpSoftBox\Http\Message\Response;
 use PhpSoftBox\Ozon\OzonApiResponse;
 use PhpSoftBox\Ozon\Tests\Support\CreatesOzonClient;
+use PhpSoftBox\Ozon\V3\ProductV3;
 use PHPUnit\Framework\TestCase;
 
 final class OzonProductApiTest extends TestCase
@@ -613,6 +614,18 @@ final class OzonProductApiTest extends TestCase
         self::assertStringContainsString('"last_id":"next-1"', (string) $request->getBody());
         self::assertStringContainsString('"limit":50', (string) $request->getBody());
         self::assertStringNotContainsString('ignored', (string) $request->getBody());
+    }
+
+    /**
+     * @see ProductV3::list()
+     */
+    public function testProductV3ListSendsSkuFilter(): void
+    {
+        [$client, $httpClient] = $this->createClient(new Response(200, [], '{"result":{"items":[]}}'));
+
+        $client->productV3()->list(filter: ['skus' => ['179737222']]);
+
+        self::assertStringContainsString('"filter":{"skus":["179737222"]}', (string) $httpClient->lastRequest()?->getBody());
     }
 
     /**

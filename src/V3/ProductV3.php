@@ -32,7 +32,7 @@ final class ProductV3
     public function list(array $filter = [], ?string $lastId = null, int $limit = 1000): OzonApiResponse
     {
         $resolvedFilter = Collection::from($filter)
-            ->only(['offer_id', 'product_id', 'visibility'])
+            ->only(['offer_id', 'product_id', 'skus', 'visibility'])
             ->all();
 
         $payload = [
